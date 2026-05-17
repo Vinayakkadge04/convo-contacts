@@ -8,7 +8,6 @@ import 'package:image_picker/image_picker.dart';
 import '../../contacts/controllers/contact_controller.dart';
 
 class AddEditContactController extends GetxController {
-
   final formKey = GlobalKey<FormState>();
 
   final nameController = TextEditingController();
@@ -27,8 +26,7 @@ class AddEditContactController extends GetxController {
 
   final ImagePicker picker = ImagePicker();
   ContactModel? existingContact;
-  final ContactController contactController =
-  Get.find<ContactController>();
+  final ContactController contactController = Get.find<ContactController>();
 
   @override
   void onInit() {
@@ -48,20 +46,17 @@ class AddEditContactController extends GetxController {
     notesController.text = existingContact!.notes;
     isFavorite.value = existingContact!.isFavorite;
     if (existingContact!.imagePath.isNotEmpty) {
-      selectedImage.value =
-          File(existingContact!.imagePath);
+      selectedImage.value = File(existingContact!.imagePath);
     }
   }
 
-
   Future<void> pickImage() async {
-    final XFile? image = await picker.pickImage(
-      source: ImageSource.gallery,
-    );
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
       selectedImage.value = File(image.path);
     }
   }
+
   Future<void> saveContact() async {
     if (!formKey.currentState!.validate()) {
       return;
@@ -74,16 +69,13 @@ class AddEditContactController extends GetxController {
         email: emailController.text.trim(),
         company: companyController.text.trim(),
         notes: notesController.text.trim(),
-        imagePath: existingContact!.imagePath,
+        imagePath: selectedImage.value!.path,
         isFavorite: isFavorite.value,
         createdAt: existingContact!.createdAt,
       );
       await contactController.updateContact(updatedContact);
       Get.back();
-      Get.snackbar(
-        'Updated',
-        'Contact updated successfully',
-      );
+      Get.snackbar('Updated', 'Contact updated successfully');
     } else {
       final contact = ContactModel(
         id: const Uuid().v4(),
@@ -92,24 +84,20 @@ class AddEditContactController extends GetxController {
         email: emailController.text.trim(),
         company: companyController.text.trim(),
         notes: notesController.text.trim(),
-        imagePath:
-        selectedImage.value?.path ?? '',
+        imagePath: selectedImage.value?.path ?? '',
         isFavorite: isFavorite.value,
         createdAt: DateTime.now().toIso8601String(),
       );
       await contactController.addContact(contact);
       Get.back();
-      Get.snackbar(
-        'Success',
-        'Contact added successfully',
-      );
+      Get.snackbar('Success', 'Contact added successfully');
     }
   }
-
 
   void toggleFavorite() {
     isFavorite.value = !isFavorite.value;
   }
+
   @override
   void onClose() {
     nameController.dispose();
