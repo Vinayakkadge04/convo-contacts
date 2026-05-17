@@ -1,7 +1,6 @@
 import 'package:convo_contacts/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../common/widgets/custom_textField.dart';
 import '../../../core/utils/validation.dart';
 import '../controllers/add_edit_contact_controller.dart';
@@ -25,11 +24,9 @@ class AddEditContactView extends GetView<AddEditContactController> {
           },
           child: Form(
             key: controller.formKey,
-
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.all(20),
-
               child: Column(
                 children: [
                   Obx(() {
@@ -37,46 +34,34 @@ class AddEditContactView extends GetView<AddEditContactController> {
                       onTap: () {
                         controller.pickImage();
                       },
-
                       child: CircleAvatar(
                         radius: 50,
-
                         backgroundImage: controller.selectedImage.value != null
                             ? FileImage(controller.selectedImage.value!)
                             : null,
-
                         child: controller.selectedImage.value == null
                             ? const Icon(Icons.add_a_photo, size: 35)
-
                             : null,
                       ),
                     );
                   }),
-
                   const SizedBox(height: 24),
-
                   /// ---------------- NAME ----------------
                   CustomTextField(
                     controller: controller.nameController,
-
                     hint: 'Full Name',
-
+                    textCapitalization: TextCapitalization.words,
                     validator: Validators.validateName,
                   ),
-
                   const SizedBox(height: 16),
-
                   /// ---------------- PHONE ----------------
                   CustomTextField(
                     controller: controller.phoneController,
-
                     hint: 'Phone Number',
-
                     validator: Validators.validatePhone,
+                    keyboardType: TextInputType.phone,
                   ),
-
                   const SizedBox(height: 16),
-
                   TextFormField(
                     controller: controller.emailController,
                     keyboardType: TextInputType.emailAddress,
@@ -85,24 +70,18 @@ class AddEditContactView extends GetView<AddEditContactController> {
                     ),
                     validator: Validators.validateEmail,
                   ),
-
                   const SizedBox(height: 16),
-
-
                   TextFormField(
                     controller: controller.companyController,
                     decoration: const InputDecoration(hintText: 'Company'),
                   ),
-
                   const SizedBox(height: 16),
-               
                   TextFormField(
                     controller: controller.notesController,
                     maxLines: 4,
                     decoration: const InputDecoration(hintText: 'Notes'),
                   ),
                   const SizedBox(height: 20),
-                  
                   Obx(() {
                     return SwitchListTile(
                       value: controller.isFavorite.value,
